@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRYL AI Advantage Brief</title>
+  <style>
+    body { margin: 0; background: #f4f5f4; color: #181c1f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 14px; line-height: 1.55; }
+    main { max-width: 780px; margin: 0 auto; padding: 28px 18px; }
+
+    /* Masthead */
+    .masthead { text-align: center; padding: 32px 0 20px; border-bottom: 1px solid #c8d4dc; margin-bottom: 24px; }
+    .masthead-wordmark { font-size: 12px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #0d2f32; }
+    .masthead-sub { font-size: 22px; font-weight: 700; color: #111d24; margin: 4px 0 12px; letter-spacing: 0; }
+    .masthead-rule { width: 40px; height: 3px; background: #1456a0; margin: 0 auto 12px; }
+    .masthead-dateline { font-size: 12px; color: #7a909e; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Edition note */
+    .edition-note { font-size: 14px; color: #4a5e6a; line-height: 1.6; margin: 0 0 28px; font-family: Georgia, "Times New Roman", serif; font-style: italic; border-left: 3px solid #1456a0; padding-left: 12px; }
+
+    /* Section headers */
+    .section-header { display: flex; align-items: baseline; gap: 10px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #e0e6ec; }
+    .section-number { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #1456a0; text-transform: uppercase; flex-shrink: 0; }
+    .section-label { font-size: 16px; font-weight: 700; color: #111d24; letter-spacing: 0; }
+
+    /* Signal cards */
+    article { background: #ffffff; border: 1px solid #e0e6ec; border-radius: 8px; padding: 16px 18px; margin: 10px 0; }
+    article.card-lead { border-left: 3px solid #1456a0; }
+
+    /* Card index number */
+    .card-index { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: #b0bec5; text-transform: uppercase; margin-bottom: 5px; }
+    article.card-lead .card-index { color: #1456a0; }
+
+    /* Card headline */
+    .card-headline { margin: 0 0 10px; font-size: 17px; line-height: 1.3; color: #111d24; font-weight: 700; letter-spacing: 0; }
+    article.card-lead .card-headline { font-size: 19px; }
+
+    /* Meta rows */
+    .meta { margin-bottom: 10px; }
+    .meta-primary { font-size: 13px; color: #34424d; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .meta-secondary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .meta-sep { color: #b0bec5; }
+    .author { font-weight: 700; color: #111d24; }
+    .stats { font-weight: 700; color: #0b6b57; }
+
+    /* Trend badges */
+    .trend-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .trend-breaking { background: #fde8e8; color: #c0100a; }
+    .trend-building { background: #fff3e0; color: #8e4a00; }
+    .trend-peaking { background: #e8f0fe; color: #1a56a0; }
+    .trend-fading { background: #f0f0f0; color: #777; }
+    .trend-recurring { background: #f0f0f0; color: #555; }
+
+    /* Tags */
+    .tag { display: inline-block; background: #e8f5f1; color: #0b6b57; padding: 2px 7px; border-radius: 12px; font-size: 11px; margin: 2px 4px 2px 0; font-weight: 650; }
+    .tag.muted { background: #eef3f8; color: #375a7f; }
+    .tag.hype { background: #fff3e0; color: #8e4a00; }
+
+    /* Platform context pill */
+    .platform-ctx { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 8px; }
+    .ctx-emerging { background: #fef3c7; color: #92400e; }
+    .ctx-sellable { background: #dbeafe; color: #1e40af; }
+    .ctx-practitioners { background: #f3e8ff; color: #6d28d9; }
+    .ctx-builders { background: #d1fae5; color: #065f46; }
+
+    /* Demo / cross-platform badges */
+    .signal-badge { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-demo { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-cross { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    /* Post snippet */
+    .post-snippet-label { font-size: 11px; font-weight: 700; color: #8fa3b1; text-transform: uppercase; letter-spacing: 0.05em; margin: 10px 0 3px; }
+    .post-snippet { font-size: 13px; line-height: 1.55; color: #5c6973; margin: 0 0 10px; border-left: 3px solid #c8d4dc; padding-left: 10px; font-family: Georgia, "Times New Roman", serif; }
+
+    /* Analysis text */
+    .why-read { font-size: 14px; color: #2d3c45; margin: 0 0 8px; line-height: 1.6; font-family: Georgia, "Times New Roman", serif; }
+
+    /* Action boxes */
+    .operator { font-size: 13px; color: #1456a0; background: #f0f6ff; padding: 8px 12px; border-radius: 4px; margin: 8px 0; border-left: 3px solid #1456a0; line-height: 1.4; }
+    .operator-label { font-weight: 700; color: #0d4a8f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+
+    /* CTA button */
+    .view-btn { display: inline-block; margin-top: 12px; padding: 6px 16px; background: transparent; color: #1456a0 !important; border: 1px solid #1456a0; border-radius: 4px; font-size: 12px; font-weight: 700; text-decoration: none !important; letter-spacing: 0.02em; }
+    article.card-lead .view-btn { background: #1456a0; color: #fff !important; }
+
+    /* Noise Check section */
+    .hype-section { background: #fffbf2; border: 1px solid #e8d9b8; border-radius: 8px; padding: 18px 18px 12px; margin: 32px 0 0; }
+    .hype-section-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e8d9b8; }
+    .hype-section-eyebrow { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #92400e; margin-bottom: 3px; }
+    .hype-section-sublabel { font-size: 13px; color: #5c4a2a; font-style: italic; }
+    article.hype-topic { background: #fff; border: 1px solid #e4d5b0; border-left: 3px solid #d97706; border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+    .hype-operator { font-size: 13px; color: #7c5c1e; background: #fef9ec; padding: 8px 12px; border-radius: 4px; margin: 8px 0; border-left: 3px solid #d97706; line-height: 1.4; }
+    .hype-operator-label { font-weight: 700; color: #92400e; }
+    .hype-examples { list-style: none; margin: 10px 0 0; padding: 0; }
+    .hype-example-item { font-size: 12px; color: #5c4a2a; line-height: 1.5; padding: 5px 0; border-top: 1px solid #f0e4c4; }
+    .hype-example-platform { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #92400e; margin-right: 4px; }
+    .hype-example-author { font-weight: 700; color: #3d2e0f; margin-right: 3px; }
+    .hype-example-link { color: #6b4f12; text-decoration: underline; text-decoration-color: #d4b88a; }
+
+    /* Appendix */
+    .appendix-section { margin: 34px 0 0; }
+    .appendix-group-title { margin: 20px 0 8px; font-size: 14px; font-weight: 800; color: #4a5e6a; letter-spacing: 0.08em; text-transform: uppercase; }
+    article.appendix-item { background: #fbfcfd; padding: 13px 15px; }
+    article.appendix-item .card-headline { font-size: 15px; margin-bottom: 8px; }
+
+    /* Footer */
+    .brief-footer { margin: 40px 0 20px; padding-top: 20px; border-top: 1px solid #dce4ea; text-align: center; }
+    .footer-rule { width: 24px; height: 2px; background: #1456a0; margin: 0 auto 16px; }
+    .footer-copy { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4a5e6a; margin: 0 0 4px; }
+    .footer-meta { font-size: 11px; color: #8fa3b1; margin: 0 0 8px; }
+    .footer-note { font-size: 11px; color: #aab8c2; margin: 0; font-style: italic; }
+
+    /* Misc */
+    a { color: #1456a0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .empty { color: #5c6973; font-style: italic; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="masthead-wordmark">KRYL</div>
+    <div class="masthead-sub">AI Advantage Brief</div>
+    <div class="masthead-rule"></div>
+    <div class="masthead-dateline">{{ dateline }} &nbsp;&middot;&nbsp; {{ total_signals }} signals curated</div>
+  </header>
+
+  <p class="edition-note">
+    This edition surfaces {{ total_signals }} signal{{ 's' if total_signals != 1 else '' }} worth your attention{% if hype_topics %}, plus {{ hype_topics|length }} pattern{{ 's' if hype_topics|length != 1 else '' }} on the noise check{% endif %}. Drawn from X and LinkedIn over the last {{ preferred_time_window_hours }}&ndash;{{ time_window_hours }} hours.
+  </p>
+
+  {% for section in signal_sections %}
+    <div class="section-header">
+      <span class="section-number">0{{ loop.index }}</span>
+      <span class="section-label">{{ section.label }}</span>
+    </div>
+
+    {% for item in section.posts %}
+      <article{% if loop.first %} class="card-lead"{% endif %}>
+        <div class="card-index">Signal {{ loop.index }}</div>
+        <h3 class="card-headline">{{ item.reader_takeaway or item.action_angle }}</h3>
+
+        <div class="meta">
+          {% set plat = platform_labels.get(item.platform, item.platform|title) %}
+          {% set ctx = platform_context.get(item.platform, '') %}
+          <div class="meta-primary">
+            {% if item.author %}<span class="author">{{ item.author }}</span><span class="meta-sep">&middot;</span>{% endif %}
+            <span>{{ plat }}</span>
+            {% if item.engagement_label %}<span class="meta-sep">&middot;</span><span class="stats">{{ item.engagement_label }}</span>{% endif %}
+          </div>
+          <div class="meta-secondary">
+            <span class="trend-badge trend-{{ item.trend_status }}">{{ item.trend_status }}</span>
+            {% if item.has_concrete_demo %}<span class="signal-badge badge-demo">demo</span>{% endif %}
+            {% if item.cross_platform %}<span class="signal-badge badge-cross">cross-platform</span>{% endif %}
+            {% if ctx %}<span class="platform-ctx ctx-{{ ctx }}">{{ ctx }}</span>{% endif %}
+          </div>
+        </div>
+
+        {% if item.capability_label or item.tags %}
+          <div style="margin-bottom:8px">
+            {% if item.capability_label %}<span class="tag muted">{{ item.capability_label }}</span>{% endif %}
+            {% for tag in item.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+          </div>
+        {% endif %}
+
+        {% if item.summary %}
+          <div class="post-snippet-label">The post</div>
+          <p class="post-snippet">{{ item.summary }}</p>
+        {% endif %}
+
+        {% if item.what_changed %}
+          <p class="why-read"><strong>Summary:</strong> {{ item.what_changed }}</p>
+        {% endif %}
+
+        {% if item.why_read %}
+          <p class="why-read">{{ item.why_read }}</p>
+        {% endif %}
+
+        {% if item.operator_action %}
+          <div class="operator"><span class="operator-label">Your move &mdash; </span>{{ item.operator_action }}</div>
+        {% endif %}
+
+        <a class="view-btn" href="{{ item.sources[0].url }}">Read on {{ plat }} &rarr;</a>
+      </article>
+    {% endfor %}
+  {% endfor %}
+
+  {% if hype_topics %}
+    <div class="hype-section">
+      <div class="hype-section-header">
+        <span class="hype-section-eyebrow">Noise Check</span>
+        <span class="hype-section-sublabel">What's trending that may not be worth your time</span>
+      </div>
+
+      {% for topic in hype_topics %}
+        <article class="hype-topic">
+          <h3 class="card-headline">{{ topic.title }}</h3>
+          <div class="meta-secondary" style="margin-bottom:8px">
+            <span class="tag hype">{{ topic.status }}</span>
+            <span class="tag muted">~{{ topic.days_active }} days active</span>
+          </div>
+          <p class="why-read">{{ topic.why_hype }}</p>
+          {% if topic.creator_angle %}
+            <div class="hype-operator"><span class="hype-operator-label">Content play &mdash; </span>{{ topic.creator_angle }}</div>
+          {% endif %}
+
+          {% if topic.representative_posts %}
+            <ul class="hype-examples">
+              {% for post in topic.representative_posts %}
+                <li class="hype-example-item">
+                  <span class="hype-example-platform">{{ platform_labels.get(post.platform, post.platform|title) }}</span>
+                  {% if post.author %}<span class="hype-example-author">{{ post.author }}</span> &mdash; {% endif %}
+                  <a class="hype-example-link" href="{{ post.sources[0].url }}">{{ post.title[:100] }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if appendix %}
+    <div class="appendix-section">
+      <div class="section-header">
+        <span class="section-number">A</span>
+        <span class="section-label">Appendix</span>
+      </div>
+      {% for label, posts in appendix.items() %}
+        <h3 class="appendix-group-title">{{ label }}</h3>
+        {% for item in posts %}
+          <article class="appendix-item">
+            {% set plat = platform_labels.get(item.platform, item.platform|title) %}
+            <h3 class="card-headline">{{ item.reader_takeaway or item.title }}</h3>
+            <div class="meta-primary">
+              {% if item.author %}<span class="author">{{ item.author }}</span><span class="meta-sep">&middot;</span>{% endif %}
+              <span>{{ plat }}</span>
+              {% if item.engagement_label %}<span class="meta-sep">&middot;</span><span class="stats">{{ item.engagement_label }}</span>{% endif %}
+              {% if item.capability_label %}<span class="tag muted">{{ item.capability_label }}</span>{% endif %}
+            </div>
+            {% if item.summary %}<p class="post-snippet">{{ item.summary }}</p>{% endif %}
+            {% if item.what_changed %}<p class="why-read"><strong>Summary:</strong> {{ item.what_changed }}</p>{% endif %}
+            {% if item.why_read %}<p class="why-read">{{ item.why_read }}</p>{% endif %}
+            {% if item.operator_action %}<div class="operator"><span class="operator-label">Your move &mdash; </span>{{ item.operator_action }}</div>{% endif %}
+            <a class="view-btn" href="{{ item.sources[0].url }}">Read on {{ plat }} &rarr;</a>
+          </article>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if not signal_sections and not hype_topics and not appendix %}
+    <p class="empty">Nothing cleared the bar this window. Check back next run.</p>
+  {% endif %}
+
+  <footer class="brief-footer">
+    <div class="footer-rule"></div>
+    <p class="footer-copy">KRYL &middot; AI Advantage Brief</p>
+    <p class="footer-meta">Compiled from X and LinkedIn &middot; {{ generated_at }}</p>
+    <p class="footer-note">You're receiving this because you set up KRYL. To adjust your brief, edit your config file.</p>
+  </footer>
+</main>
+</body>
+</html>

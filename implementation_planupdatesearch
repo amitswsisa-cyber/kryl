@@ -1,0 +1,117 @@
+# KRYL Phase 2A — Intelligence Quality Upgrade
+
+Upgrade KRYL's daily brief from a "raw viral post dump" to actual intelligence. This plan includes a full codebase architecture index and four targeted improvements based on competitive research.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **LLM cost increase.** Changes #2 and #4 add a Gemini API call during each pipeline run to enrich and classify posts. This will use ~1-2 extra Gemini Flash calls per run (very cheap, but not free). Currently the `GeminiClient` exists in the code but is **not called** during the pipeline — these changes will activate it.
+
+> [!IMPORTANT]
+> **Engagement ratio requires follower data.** Change #3 needs follower counts from Apify. The X collector's Apify response likely includes this field already, but if the current Apify actor doesn't return it, we'll fall back gracefully to raw engagement scoring.
+
+> [!CAUTION]
+> **Apify Budget Exhaustion Risk.** The user reported that one test run wiped out their $5 Apify budget. We MUST implement a local caching mechanism (`kryl_cache.json`) to store raw Apify responses so subsequent test runs do not hit the Apify API. We will also hardcode limits to `maxItems: 3` during development.
+
+## Open Questions
+
+> [!NOTE]
+> **Gemini model choice.** The LLM client uses `gemini-2.0-flash` already. This is fast and cheap — I'll keep it. Let me know if you'd prefer a different model for the enrichment calls.
+
+---
+
+## Proposed Changes
+
+### Overview: What Changes and Where
+
+| # | Change | Files Modified | Files Created | Status |
+|---|--------|---------------|---------------|--------|
+| 0 | Architecture index | — | `ARCHITECTURE.md` | ✅ DONE |
+| 1 | Dev Mode / Local Caching | `x_collector.py`, `linkedin_collector.py`, `run.py` | `kryl_cache.json` | ⏳ TODO |
+| 2 | Language filtering | `config.py`, `config.yaml`, `x_collector.py`, `linkedin_collector.py` | `utils.py` | ⏳ TODO |
+| 3 | "Why It Matters" per signal | `models.py`, `prompts.py`, `pipeline.py`, `analyzer.py`, `brief.html` | `enricher.py` | ⏳ TODO |
+| 4 | Engagement ratio scoring | `models.py`, `x_collector.py`, `linkedin_collector.py`, `analyzer.py`, `brief.html` | — | ⏳ TODO |
+| 4 | Post intent classification | `prompts.py`, `pipeline.py`, `analyzer.py` | integrated into `enricher.py` | ⏳ TODO |
+
+---
+
+### [COMPLETED] Change 0: Architecture Index
+**Goal:** Create a single file that lets any new developer understand the entire codebase without reading code.
+- **Result:** [ARCHITECTURE.md](file:///d:/Antigravity%20projects/KRYL/ARCHITECTURE.md) created.
+
+---
+
+### Change 1: Language Filtering (English & Hebrew)
+
+**Goal:** Drop posts in languages the user can't read. Currently, the brief shows Japanese, Chinese, and Indonesian posts. We'll keep English and Hebrew.
+
+**How it works:** Add `languages: ["en", "he"]` to config. Use a character-range heuristic to detect scripts. Hebrew characters (U+0590–U+05FF) and Latin characters are explicitly allowed.
+
+#### [MODIFY] [config.py](file:///d:/Antigravity%20projects/KRYL/kryl/config.py)
+- Add `languages: list[str] = ["en", "he"]` to `SettingsConfig`.
+
+#### [MODIFY] [config.yaml](file:///d:/Antigravity%20projects/KRYL/config.yaml)
+- Add `languages: ["en", "he"]` under `settings:`.
+
+#### [NEW] [utils.py](file:///d:/Antigravity%20projects/KRYL/kryl/utils.py)
+- Function `passes_language_filter(text, allowed_langs)` using script detection.
+
+---
+
+### Change 2: "Why It Matters" Enrichment
+
+**Goal:** Add a 1-2 sentence explanation of *why* each signal is significant.
+
+**How it works:** After analysis, send the final signals to Gemini in one batch call. Gemini returns a "why_it_matters" string for each item.
+
+#### [NEW] [enricher.py](file:///d:/Antigravity%20projects/KRYL/kryl/enricher.py)
+- New module to handle batch LLM enrichment.
+
+#### [MODIFY] [models.py](file:///d:/Antigravity%20projects/KRYL/kryl/models.py)
+- Add `why_it_matters: str = ""` field to `SignalItem`.
+
+#### [MODIFY] [brief.html](file:///d:/Antigravity%20projects/KRYL/kryl/templates/brief.html)
+- Add the `💡 Why it matters` section to the visual layout.
+
+---
+
+### Change 3: Engagement Ratio Scoring
+
+**Goal:** Use `engagement / followers` ratio instead of raw engagement to find true virality.
+
+#### [MODIFY] [models.py](file:///d:/Antigravity%20projects/KRYL/kryl/models.py)
+- Add `followers` and `engagement_ratio` fields.
+
+#### [MODIFY] [analyzer.py](file:///d:/Antigravity%20projects/KRYL/kryl/analyzer.py)
+- Integrate ratio into the confidence score formula.
+
+---
+
+### Change 4: Post Intent Classification
+
+**Goal:** Filter out jokes, memes, and engagement bait.
+
+#### [MODIFY] [pipeline.py](file:///d:/Antigravity%20projects/KRYL/kryl/pipeline.py)
+- Use intent classification from the enrichment call to penalize or filter items (e.g., move jokes to Hype traps).
+
+---
+
+## File Change Summary
+
+| File | Type | Changes |
+|------|------|---------|
+| [ARCHITECTURE.md](file:///d:/Antigravity%20projects/KRYL/ARCHITECTURE.md) | NEW | Codebase index (DONE) |
+| [config.py](file:///d:/Antigravity%20projects/KRYL/kryl/config.py) | MODIFY | Add `languages` field |
+| [config.yaml](file:///d:/Antigravity%20projects/KRYL/config.yaml) | MODIFY | Add `languages: ["en", "he"]` |
+| [models.py](file:///d:/Antigravity%20projects/KRYL/kryl/models.py) | MODIFY | Add `why_it_matters`, `engagement_ratio`, etc. |
+| [utils.py](file:///d:/Antigravity%20projects/KRYL/kryl/utils.py) | NEW | Language detection utility |
+| [enricher.py](file:///d:/Antigravity%20projects/KRYL/kryl/enricher.py) | NEW | Gemini-powered enrichment engine |
+| [analyzer.py](file:///d:/Antigravity%20projects/KRYL/kryl/analyzer.py) | MODIFY | Scoring formula update |
+| [brief.html](file:///d:/Antigravity%20projects/KRYL/kryl/templates/brief.html) | MODIFY | Enrichment visual layout |
+
+---
+
+## Verification Plan
+1. **Dry run:** `python run.py --dry-run` to verify the new pipeline.
+2. **Visual Check:** Open `latest_brief.html` to confirm "Why it matters" text and viral badges.
+3. **Language Test:** Verify Japanese/Chinese posts are correctly filtered out.

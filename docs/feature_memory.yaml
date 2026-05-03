@@ -1,0 +1,77 @@
+version: 1
+last_updated: "2026-05-03"
+purpose: >
+  Persistent feature memory for KRYL. When discussing new features,
+  planning implementation, or revisiting past product ideas, review this file
+  and docs/PRODUCT_FEATURE_IDEAS.md before proposing or changing behavior.
+
+review_triggers:
+  - "new feature"
+  - "implement feature"
+  - "feature idea"
+  - "product idea"
+  - "milestone"
+  - "past idea"
+  - "backlog"
+  - "personalization"
+  - "newsletter"
+  - "LinkedIn GTM"
+  - "interests"
+  - "categories"
+
+source_documents:
+  product_ideas: "docs/PRODUCT_FEATURE_IDEAS.md"
+  current_direction: "docs/AI_ADVANTAGE_BRIEF_IMPLEMENTATION.md"
+  tech_stack: "docs/kryl_tech_stack_report.md"
+
+workflow:
+  before_feature_discussion:
+    - "Read docs/PRODUCT_FEATURE_IDEAS.md."
+    - "Check whether the idea already exists, conflicts with, or extends a documented idea."
+    - "State assumptions explicitly."
+    - "Prefer the smallest staged milestone that validates the idea."
+  before_implementation:
+    - "Define success criteria."
+    - "Check whether the feature belongs to the current AI brief, LinkedIn GTM validation, or long-term personal newsletter vision."
+    - "Avoid broad multi-user infrastructure unless explicitly requested."
+    - "Update docs/PRODUCT_FEATURE_IDEAS.md if a new product decision is made."
+
+feature_tracks:
+  current_ai_advantage_brief:
+    status: "active"
+    description: "Daily AI advantage brief from X and LinkedIn."
+    guardrail: "Do not broaden sources or niches unless it supports a staged feature decision."
+
+  linkedin_gtm_validation:
+    status: "idea"
+    description: "Founder-led LinkedIn content generation to validate whether KRYL finds post-worthy signals."
+    intended_user: "Amit"
+    non_goals:
+      - "Generic social scheduler"
+      - "Fully automated posting"
+      - "Corporate brand content machine"
+
+  personal_intelligence_newsletter:
+    status: "long_term_vision"
+    description: "Personalized newsletter based on user interests, memory, trend detection, and hype filtering."
+    staged_path:
+      - "Single-user category templates"
+      - "Interest profile config"
+      - "Read memory and deduplication"
+      - "Feedback signals"
+      - "Multi-user accounts and hosted database"
+
+decision_rules:
+  simplicity_first:
+    - "Use config and SQLite before building accounts or hosted infrastructure."
+    - "Prefer category templates before fully open-ended interests."
+    - "Keep scraping capped and cost-aware."
+  personalization:
+    - "Memory should suppress repeated posts and stale narratives."
+    - "Repeated topics can return only when there is meaningful new evidence."
+    - "User interests should affect ranking, not merely filtering."
+  email_experience:
+    - "Treat email as a primary product surface."
+    - "Optimize for mobile readability, scanability, and accessibility."
+    - "Avoid noisy visual design and clickbait labels."
+

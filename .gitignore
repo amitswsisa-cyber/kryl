@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project-specific
+kryl_memory.sqlite
+kryl_cache.json
+latest_brief.html
+*.log
+
+# IDEs
+.vscode/
+.idea/
+.gemini/
+
+# Packaging
+dist/
+build/
+*.egg-info/

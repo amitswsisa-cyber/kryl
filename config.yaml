@@ -1,0 +1,274 @@
+settings:
+  memory_db_path: "kryl_memory.sqlite"
+  rolling_days: 7
+  max_signal_items: 20
+  min_confidence: 0.55
+  timezone: "Asia/Jerusalem"
+  time_window_hours: 48
+  preferred_time_window_hours: 24
+  active_platforms:
+    - "x"
+    - "linkedin"
+    - "reddit"
+    - "hn"
+    - "github"
+  posts_per_platform: 5
+  target_brief_items: 10
+  appendix_items_per_section: 6
+  hype_radar_days: 14
+  hype_radar_topics: 3
+  hype_radar_examples_per_topic: 4
+  default_min_engagement_x: 100
+  default_min_engagement_linkedin: 25
+  max_posts_per_category_x: 3
+  max_posts_per_category_linkedin: 2
+  gemini_model: "gemini-2.5-flash"
+  classifier_batch_size: 10
+  classifier_max_retries: 4
+  classifier_batch_pause_seconds: 1.0
+email:
+  from_address: "KRYL <onboarding@resend.dev>"
+  subject_template: "KRYL AI Brief - {timestamp}"
+  recipients:
+    - "amitswsisa@gmail.com"
+categories:
+  # Bucket 1: Agentic coding tools and patterns
+  - name: "Agentic Coding"
+    keywords:
+      - "Claude Code"
+      - "Codex CLI"
+      - "Cursor AI"
+      - "Devin AI"
+      - "Gemini CLI"
+      - "AGENTS.md"
+      - "MCP server"
+      - "subagent"
+      - "agent eval"
+      - "SWE-bench"
+      - "AI pair programmer"
+      - "coding agent"
+      - "Claude hooks"
+      - "agentic IDE"
+      - "multi-agent coding"
+    hashtags:
+      - "ClaudeCode"
+      - "CursorAI"
+      - "AICode"
+      - "DevTools"
+    blogs:
+      - "https://www.anthropic.com/news/rss.xml"
+
+  # Bucket 2: AI automation and multi-agent workflows
+  - name: "AI Automation"
+    keywords:
+      - "n8n agent"
+      - "Make.com AI"
+      - "Trigger.dev"
+      - "Browserbase"
+      - "Playwright agent"
+      - "multi-agent system"
+      - "AI employee"
+      - "agent workflow"
+      - "replaced with agents"
+      - "built with Claude"
+      - "AI stack"
+      - "Zapier AI"
+      - "workflow automation"
+    hashtags:
+      - "AIAutomation"
+      - "n8n"
+      - "Automation"
+      - "AIAgents"
+    blogs: []
+
+  # Bucket 3: Model releases, benchmarks, research papers
+  - name: "Model Releases & Research"
+    keywords:
+      - "GPT-5"
+      - "Claude 4"
+      - "Gemini 2"
+      - "DeepSeek"
+      - "Qwen"
+      - "Kimi"
+      - "Mistral"
+      - "model benchmark"
+      - "context window"
+      - "model pricing"
+      - "open source LLM"
+      - "model card"
+      - "long-horizon agents"
+      - "AI research paper"
+      - "MMLU"
+    hashtags:
+      - "LLM"
+      - "AIResearch"
+      - "MachineLearning"
+    blogs:
+      - "https://openai.com/news/rss.xml"
+
+  # Bucket 4: New AI tools, launches, demos worth trying
+  - name: "AI Tools & Launches"
+    keywords:
+      - "v0.dev"
+      - "bolt.new"
+      - "Replit Agent"
+      - "Lovable AI"
+      - "new AI tool"
+      - "AI demo"
+      - "GitHub Copilot"
+      - "open source AI tool"
+      - "AI product launch"
+      - "Show HN"
+      - "built with AI"
+      - "Antigravity"
+    hashtags:
+      - "AITools"
+      - "BuildInPublic"
+      - "ProductHunt"
+    blogs: []
+
+  # Bucket 5: SaaS and product strategy (kept tighter than before)
+  - name: "SaaS & Product Strategy"
+    keywords:
+      - "SaaS pricing strategy"
+      - "product-led growth"
+      - "PLG"
+      - "B2B SaaS"
+      - "net revenue retention"
+      - "AI-native product"
+    hashtags:
+      - "SaaS"
+      - "ProductManagement"
+    blogs: []
+sources:
+  expert_watchlist:
+    - name: "Andrej Karpathy"
+      x_handle: "karpathy"
+      authority: 0.95
+    - name: "Simon Willison"
+      x_handle: "simonw"
+      authority: 0.94
+    - name: "Andrew Ng"
+      x_handle: "AndrewYNg"
+      authority: 0.9
+    - name: "Jeremy Howard"
+      x_handle: "jeremyphoward"
+      authority: 0.9
+    - name: "Ethan Mollick"
+      x_handle: "emollick"
+      authority: 0.88
+    - name: "Jim Fan"
+      x_handle: "DrJimFan"
+      authority: 0.88
+    - name: "Noam Brown"
+      x_handle: "polynoamial"
+      authority: 0.86
+    - name: "François Chollet"
+      x_handle: "fchollet"
+      authority: 0.9
+    - name: "Logan Kilpatrick"
+      x_handle: "OfficialLoganK"
+      authority: 0.82
+    - name: "Harrison Chase"
+      x_handle: "hwchase17"
+      authority: 0.86
+    - name: "Swyx"
+      x_handle: "swyx"
+      authority: 0.86
+    - name: "Latent Space"
+      x_handle: "latentspacepod"
+      authority: 0.84
+    - name: "Nathan Lambert"
+      x_handle: "natolambert"
+      authority: 0.86
+    - name: "Clement Delangue"
+      x_handle: "ClementDelangue"
+      authority: 0.84
+    - name: "Thomas Wolf"
+      x_handle: "Thom_Wolf"
+      authority: 0.84
+    - name: "Dario Amodei"
+      authority: 0.9
+    - name: "Jack Clark"
+      x_handle: "jackclarkSF"
+      authority: 0.88
+    - name: "Boris Cherny"
+      x_handle: "bcherny"
+      authority: 0.84
+    - name: "Dan Shipper"
+      x_handle: "danshipper"
+      authority: 0.82
+    - name: "Linus Lee"
+      x_handle: "thesephist"
+      authority: 0.82
+    - name: "Amjad Masad"
+      x_handle: "amasad"
+      authority: 0.82
+    - name: "Sully Omar"
+      x_handle: "SullyOmarr"
+      authority: 0.78
+    - name: "Pietro Schirano"
+      x_handle: "skirano"
+      authority: 0.78
+    - name: "Riley Goodside"
+      x_handle: "goodside"
+      authority: 0.86
+    - name: "Nick St. Pierre"
+      x_handle: "nickfloats"
+      authority: 0.8
+    - name: "Nate Herk"
+      x_handle: "NateHerk"
+      authority: 0.78
+    - name: "Nick Saraev"
+      authority: 0.76
+    - name: "Matt Shumer"
+      x_handle: "mattshumer_"
+      authority: 0.78
+    - name: "Matthew Berman"
+      x_handle: "MatthewBerman"
+      authority: 0.76
+    - name: "Wes Roth"
+      x_handle: "WesRothMoney"
+      authority: 0.76
+  rss_feeds: []
+  web_pages: []
+  x_handles:
+    - "karpathy"       # Andrej Karpathy – AI researcher
+    - "sama"           # Sam Altman – OpenAI
+    - "demishassabis"  # Demis Hassabis – Google DeepMind
+    - "ylecun"         # Yann LeCun – Meta AI
+    - "fchollet"       # François Chollet – Keras/ARC-AGI
+    - "goodside"       # Riley Goodside – prompt engineering
+    - "simonw"         # Simon Willison – LLM tools/practice
+    - "swyx"           # swyx – AI engineering
+    - "gdb"            # Greg Brockman – OpenAI
+    - "AnthropicAI"    # Anthropic official
+    - "OpenAI"         # OpenAI official
+    - "GoogleDeepMind" # DeepMind official
+    - "huggingface"    # Hugging Face – open-source AI
+    - "jeremyphoward"  # Jeremy Howard – fast.ai
+    - "emollick"       # Ethan Mollick – AI adoption research
+  linkedin_urls: []
+  reddit_subreddits:
+    - "ClaudeAI"
+    - "ClaudeCode"
+    - "LocalLLaMA"
+    - "AI_Agents"
+    - "n8n"
+    - "OpenAI"
+    - "singularity"
+    - "MachineLearning"
+    - "SideProject"
+  hn_enabled: true
+  hackernews_queries:
+    - "Claude Code"
+    - "Codex CLI"
+    - "MCP server"
+    - "AI agents"
+    - "agentic coding"
+  github_queries:
+    - "Claude Code AI agent"
+    - "MCP server AI"
+    - "Codex CLI agent"
+    - "AI coding workflow"
+    - "agent workflow automation"
